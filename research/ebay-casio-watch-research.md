@@ -19,7 +19,7 @@
 
 > **最重要**：本書の「eBay 販売価格の目安」「販売実績」は、**eBay の Sold データを1件も取得できていません**。
 > 代わりに算出したのが後述の**損益分岐売価（Break-Even Price / BE価格）**です。これは確認済みの国内価格・手数料率・為替から**逆算した数値**であり、「この価格以上で売れなければ赤字」という下限ラインです。
-> **手順書（第1章）に従って eBay の Sold 検索を1回実行すれば、表の空欄はすべて埋まります。**
+> **なお、2026年8月19日以降 eBay の Sold 検索はログイン必須**になっており、ネットワーク制限が解除されても第三者ツールからは取得できません。**Terapeak（Seller Hub → Research、無料）でご本人が取得**した数値を第1章 Phase 2 の様式で記録すれば、表の空欄はすべて埋まります。
 
 ---
 
@@ -49,16 +49,27 @@
 
 ### Phase 2：eBay 側の需要検証 ★本調査で実行できなかった工程
 
-型番ごとに、以下を**必ず数値で記録**します。
+> **重要（2026年の仕様変更）：Sold検索はログイン必須になりました。**
+> eBayは **2026年7月22日**から未ログインの Sold 検索をログインページへリダイレクトし、**2026年8月19日**以降は未ログインの経路が完全に廃止されています。全マーケットプレイスが対象です（アクティブ出品や他のフィルタは影響なし）。
+> また、公式の唯一のSoldデータAPIである **Marketplace Insights API** は Limited Release で、eBay自身が「新規ユーザーには開放していない」と明記しています。
+> **したがってSoldデータは、eBayにログインした本人しか取得できません。** ツールやスクレイピングでの代替は想定しないでください。
+
+**主経路：Terapeak（Seller Hub → Research）**
+
+2021年4月から**全Seller Hubセラーに無料開放**されています。公開のSold検索より長い履歴（カテゴリにより1〜3年）を参照でき、現在は事実上これが唯一の実用的な一次データ源です。
+
+**従経路：ログイン状態でのSold検索**（ブラウザで自分が開く場合のみ有効）
 
 ```
-# Sold（落札済み）検索 ― これが「販売実績」の一次データ
 https://www.ebay.com/sch/i.html?_nkw=<型番>&LH_Sold=1&LH_Complete=1&_sop=13&LH_ItemCondition=1000
 
   パラメータの意味
     LH_Sold=1 & LH_Complete=1 → 落札済みのみ表示
     _sop=13                   → 新しい順（直近の実績が上に来る）
     LH_ItemCondition=1000     → コンディション「New」に限定 ← 新品中心なら必須
+
+  ※ eBayにログインした状態でのみ結果が表示されます。
+  ※ 公開のSold履歴は約90日分。長期トレンドが必要なら取得した数値を自分で保存すること。
 ```
 
 記録項目（1型番あたり）：
@@ -73,7 +84,6 @@ https://www.ebay.com/sch/i.html?_nkw=<型番>&LH_Sold=1&LH_Complete=1&_sop=13&LH
 | 上位セラーの所在国 | 日本セラーが多数＝すでにレッドオーシャン／米国セラーのみ＝JDM優位あり |
 
 補助ツール：
-- **Terapeak（Seller Hub → Research）** ― eBay公式。過去365日のSoldを集計できる。セラー登録済みなら無料
 - **WatchCharts** ― 中古含む二次流通の相場平均。**eBayの新品Soldとは別物**なので代用しない（本書では参考値としてのみ使用）
 
 ### Phase 3：国内仕入価格の確定
@@ -247,7 +257,7 @@ F-91W（仕入1,540円）のBE価格は、送料3,000円なら$36.9、送料1,50
 
 | 優先 | 確認項目 | 確認先 |
 |---|---|---|
-| **最優先** | 10型番それぞれの **eBay Sold 件数・中央値**（New限定・直近90日） | 第1章 Phase 2 のURL／Terapeak |
+| **最優先** | 10型番それぞれの **eBay Sold 件数・中央値**（New限定・直近90日） | **Terapeak（Seller Hub → Research、無料）**。Sold検索はログイン必須のため本人が実施する |
 | **最優先** | **米国向け時計の関税率と、DDPがセラー必須かどうか** | ebay.co.jp/tariffs、日本郵便 米国宛て案内、JETRO |
 | 高 | 自アカウントの**出品リミット実数** | Seller Hub → Monthly limits |
 | 高 | 国際エアパケット／FedEx（eLogi・CPaSS）の**実料金** | 日本郵便「料金・日数を調べる」、eLogi 料金表 |
@@ -285,7 +295,7 @@ Step 1 で Sold 実績を確認し、**Sold中央値 ≧ BE価格 × 1.25** を�
 
 | 項目 | 理由 | 影響 |
 |---|---|---|
-| 全10型番の eBay Sold 価格・件数 | eBay.com がネットワーク遮断 | **販売実績・想定利益・利益率が全て算出不能**。最優先の未確認項目 |
+| 全10型番の eBay Sold 価格・件数 | eBay.com がネットワーク遮断。**加えて2026-08-19以降、Sold検索自体がログイン必須**になっており、ネットワークを開放しても取得できない | **販売実績・想定利益・利益率が全て算出不能**。最優先の未確認項目。**Terapeakで本人が取得するしかない** |
 | 米国向け時計の関税率 | 一次情報にアクセスできず | BE価格が最大14%程度上振れする可能性 |
 | DDP必須化の一次情報 | 二次情報のみ | 発送方法・価格設定の前提が変わる |
 | 国際エアパケットの料金表 | 日本郵便サイトが遮断 | 低単価商材の採算判断に直結 |
@@ -327,4 +337,8 @@ Step 1 で Sold 実績を確認し、**Sold中央値 ≧ BE価格 × 1.25** を�
 - [EMS（国際スピード郵便）料金表 2026年版](https://satoshi100.blog/%E6%B5%B7%E5%A4%96%E7%99%BA%E9%80%81%E8%A8%98%E4%BA%8B/ems-ryoukinhyou/)
 - [【2026年最新】eBay輸出でのおすすめ発送方法](https://ebay-marketing-tool.com/shipping-method/)
 - [eBayセリングリミットの上げ方](https://exponential-ebay-tool.com/blog/getting-started/ebay-selling-limit-increase-guide/)
+- [eBay Sold Listings Now Require a Login（2026年のログイン必須化）](https://scavio.dev/blog/ebay-sold-listings-api-login-wall-2026)
+- [How to Find eBay Sold Listings（ログイン必須化の解説）](https://www.searchdome.com/ebay/help/ebay-sold-listings)
+- [eBay Marketplace Insights API 概要（Limited Release）](https://edp.ebay.com/api-docs/buy/marketplace-insights/static/overview.html)
+- [Terapeak Product Research is free to all Seller Hub sellers（eBay公式）](https://export.ebay.com/en/resources/important-updates/ebay-news-archive/terapeak)
 - [外為どっとコム：ドル円相場 2026年9月11日](https://www.gaitame.com/media/entry/2026/09/11/111257)
